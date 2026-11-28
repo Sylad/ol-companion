@@ -3250,6 +3250,7 @@ lots:
     title: "Carte L1 : la moitié grise « Match nul » des marqueurs mesure 2,25–2,38:1 sur les tuiles OSM claires et le contour blanc 1,3–2,4:1 (WCAG 1.4.11 : 3:1) — couleurs calibrées pour le fond sombre seulement ; vu par la revue UX de L272 le 27-11 (préexistant) ; mesure : ≥ 3:1 sur fond clair et sombre, légende identique"
     status: done
     estimate: 0.5
+    delivered: { date: 2026-11-28, sha: 4c9142402885850a4a89a484a170d0fec867a250 }
     created: 2026-11-27
     started: 2026-11-28
     review: { date: 2026-11-28, verdict: "conforme (code-reviewer 28-11 : même source de couleurs carte/légende, mesure honnête ; README corrigé en 735e683)", commit: 735e6833737b8dde273c35dd192c7fb1c137f67b }
