@@ -3203,7 +3203,7 @@ lots:
     finished: 2026-11-25
   - id: L271
     title: Article ol-companion à rafraîchir
-    status: doing
+    status: done
     estimate: 0.5
     created: 2026-11-25
     repos: [ { path: ../claude-code-codex, cite: ol-companion } ]
@@ -3212,6 +3212,8 @@ lots:
       - { date: 2026-11-27, text: "Livraison 96e906a : titres publics livrés « Classement : le prochain adversaire de chaque club ». Article : ../claude-code-codex/frontend/src/pages/case-studies/ol-companion.astro. Sections à relire : (aucun titre trouvé : relire tout l'article). Réécrire ce que ces changements rendent faux ou incomplet, sans rien inventer ; les commits du dépôt ../claude-code-codex citent le lot et « ol-companion »." }
       - { date: 2026-11-28, text: "Livraison 4c91424 : titres publics livrés « Classement : le prochain adversaire de chaque club ». Article : ../claude-code-codex/frontend/src/pages/case-studies/ol-companion.astro. Sections à relire : (aucun titre trouvé : relire tout l'article). Réécrire ce que ces changements rendent faux ou incomplet, sans rien inventer ; les commits du dépôt ../claude-code-codex citent le lot et « ol-companion »." }
     started: 2026-11-30
+    review: { date: 2026-11-30, verdict: "conforme (Sonnet : chaque phrase tenue par les Nouveautés L121, L269, L272, L273, L275 ; l37 et l63 seulement redatés ; porte verte)", commit: null, repos: { ../claude-code-codex: 457194515ec0a30ee1d374c102ea450b1a17d150 } }
+    finished: 2026-11-30
   - id: L272
     title: "D-2 : carte de la Ligue 1 — marqueurs des clubs plus gros pour être lisibles (Sylvain plisse les yeux). Aujourd'hui rond de 18 px et marqueur demi-cercles de 14 px (ligue1-map.tsx:62 et :89) dans une zone de toucher HIT_SIZE_PX. Agrandir sans chevauchement entre clubs proches (Paris, Lyon/Saint-Étienne) à 390 et 1440 px ; la légende suit la nouvelle taille (règle des cartes) ; vérifier aussi la carte des tirs (shot-map) si elle a le même défaut. Mesure : taille rendue des marqueurs relevée avant/après dans Chromium, aucun recouvrement, légende identique au rendu ; avis de Sylvain sur la capture."
     status: done
