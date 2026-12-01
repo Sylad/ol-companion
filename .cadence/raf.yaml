@@ -3268,6 +3268,7 @@ lots:
     finished: 2026-11-28
   - id: L276
     title: "Page Jeux vidéo (suite de L122, revue UX m1-m4) : « Mises à jour » sous « Dernière sortie » dans la colonne gauche (trou de 700 px) ; une seule ligne Source en pied de bloc au lieu de 8 identiques ; plateformes conformes à la page liée (« Xbox Series X|S » vs « Xbox, PS5 ») ; liens Source qui disent ouvrir un nouvel onglet"
+    public: "Jeux vidéo : page Football Manager mieux rangée, une seule source par bloc"
     status: todo
     estimate: 1
     visible: true
