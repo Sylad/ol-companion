@@ -1473,15 +1473,16 @@ lots:
     finished: 2026-11-25
   - id: L122
     title: "FC Noobz — préparer Football Manager 27 (sortie 10/11/2026) : contenu à décider avec Sylvain (basse priorité)"
-    status: doing
+    status: done
     estimate: 0.5
     after: [ L120 ]
     created: 2026-10-11
     notes:
       - { date: 2026-12-01, text: "01-12 21 h 41, décision de Sylvain : (1) page Jeux vidéo à jour — FM27 passe de « à venir » à « sorti » (10-11-2026), nouveautés et mises à jour publiées vérifiées sur des sources en ligne au moment de coder ; (2) carrières FM27 — ajouter l'édition FM27 au suivi des clubs (L121), alimenté par l'import local des sauvegardes FM27." }
     started: 2026-12-01
-    review: { date: 2026-12-01, verdict: "conforme revue de code 01-12 : conforme après 1 correction — tests d'acceptation écrits par la session qui code (règles R8–R10 relues par le lead contre la décision, regard indépendant par la revue UX) ; sources vérifiées (5) — tmp/lead/revue-L122.md", commit: ff31bd0db5ff83de323adc98399ff57c860a6421 }
+    review: { date: 2026-12-01, verdict: "conforme re-pose après 0761fe4 (seul passage de acceptation-L122.json à vert: true par cadence spec green, aucun code)", commit: 0761fe4add7364f1a319b9d8f72caf3ae8b19b26 }
     ux: { date: 2026-12-01, verdict: "conforme revue UX 01-12 conforme à la décision : FM27 sorti, mises à jour 27.1.1/27.1.0, 4 sources ouvertes ; mineurs m1-m4 en lot de suite — tmp/lead/ux-L122.md" }
+    finished: 2026-12-01
   - id: L123
     title: "QA — docs/qa/expectations.md : /fcnoobz passe à 4 cartes (tuile Jeux vidéo = lien) et nouvelle section /fcnoobz/jeux-video (h1, 4 blocs, ligne de vérification, never des états, api /jeux-video-data/football-manager.json) — brouillon du contrôle QA L25 dans ~/projects/developpeur/tmp/qa-ol-l25/ et le rapport du 11-10"
     status: done
