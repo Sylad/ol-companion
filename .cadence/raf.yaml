@@ -1476,6 +1476,7 @@ lots:
     status: done
     estimate: 0.5
     after: [ L120 ]
+    delivered: { date: 2026-12-01, sha: b250ed0bbd1b1d97957f2cf2a7fd7b59ed33a483 }
     created: 2026-10-11
     notes:
       - { date: 2026-12-01, text: "01-12 21 h 41, décision de Sylvain : (1) page Jeux vidéo à jour — FM27 passe de « à venir » à « sorti » (10-11-2026), nouveautés et mises à jour publiées vérifiées sur des sources en ligne au moment de coder ; (2) carrières FM27 — ajouter l'édition FM27 au suivi des clubs (L121), alimenté par l'import local des sauvegardes FM27." }
