@@ -1,0 +1,11 @@
+{
+  "lot": "L122",
+  "fiche": "docs/specs/jeux-video/fiche.yaml",
+  "fichiers": [
+    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx"
+  ],
+  "vert": false,
+  "empreintes": {
+    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "c154b9d9f426b156e375bfae141888dae9e80ba3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "editions": [
+    {
+      "edition": 27,
+      "clubs": [
+        {
+          "club": "Club d'essai FM27",
+          "saisons": [
+            { "saison": "2027-2028", "division": "Division d'essai", "place": 2, "enCours": true, "provenance": "sauvegarde" },
+            { "saison": "2026-2027", "division": "Division d'essai", "place": 1, "titres": ["Coupe d'essai"], "provenance": "sauvegarde" }
+          ]
+        }
+      ]
+    }
+  ]
+}

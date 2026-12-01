@@ -79,3 +79,41 @@ describe('import — fusion et écriture', () => {
     err.mockRestore();
   });
 });
+
+// L122 — édition FM27 : même chaîne d'import que FM21 à FM26 (relevé de sauvegarde fabriqué, aucun fichier de Sylvain).
+describe('L122 — édition Football Manager 27', () => {
+  const FIXTURE_FM27 = resolve(import.meta.dirname, 'fixtures/fcnoobz-releve-fm27-L122.json');
+  const EXEMPLE_FM26 = resolve(import.meta.dirname, 'fcnoobz-releve-exemple.json');
+
+  it('L122 — un relevé FM27 passe la liste blanche', () => {
+    const r = JSON.parse(readFileSync(FIXTURE_FM27, 'utf8'));
+    expect(validerCarrieres({ releveLe: '2026-12-01', ...r })).toEqual([]);
+  });
+
+  it('L122 — import FM26 + FM27 : FM27 en tête, saisons FM27 chronologiques, provenance sauvegarde gardée', () => {
+    const d = dossier();
+    const sortie = join(d, 'carrieres.json');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    expect(main([EXEMPLE_FM26, FIXTURE_FM27, '--releve', '2026-12-01', '--sortie', sortie])).toBe(0);
+    log.mockRestore();
+    const ecrit = JSON.parse(readFileSync(sortie, 'utf8'));
+    expect(ecrit.releveLe).toBe('2026-12-01');
+    expect(ecrit.editions.map((e) => e.edition)).toEqual([27, 26]);
+    const fm27 = ecrit.editions[0].clubs[0];
+    expect(fm27.club).toBe("Club d'essai FM27");
+    expect(fm27.saisons.map((s) => s.saison)).toEqual(['2026-2027', '2027-2028']);
+    expect(fm27.saisons.every((s) => s.provenance === 'sauvegarde')).toBe(true);
+    expect(validerCarrieres(ecrit)).toEqual([]);
+  });
+
+  it('L122 — un relevé FM27 avec un nom de joueur est refusé comme les autres éditions', () => {
+    const d = dossier();
+    const f = join(d, 'fm27.json');
+    const sortie = join(d, 'carrieres.json');
+    writeFileSync(f, JSON.stringify(releve([{ edition: 27, clubs: [{ club: 'Club', saisons: [saison({ saison: '2026-2027', joueur: 'Un Joueur' })] }] }])));
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(main([f, '--sortie', sortie])).toBe(1);
+    err.mockRestore();
+    expect(existsSync(sortie)).toBe(false);
+  });
+});

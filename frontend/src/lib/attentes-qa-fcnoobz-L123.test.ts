@@ -37,10 +37,10 @@ describe('Attentes QA — /fcnoobz et /fcnoobz/jeux-video (L123)', () => {
     expect(jv.some((l) => l.startsWith('- api: /jeux-video-data/football-manager.json'))).toBe(true);
   });
 
-  it('L123 — la ligne shows nomme le h1, les 4 blocs et la ligne de vérification', () => {
+  it('L123 — la ligne shows nomme le h1, les blocs et la ligne de vérification (L122 : FM27 sorti, 6 blocs)', () => {
     const shows = jv.find((l) => l.startsWith('- shows:')) ?? '';
     expect(shows).toContain('« Jeux vidéo »');
-    for (const bloc of ['Prochaine sortie', 'Éditions précédentes', 'Nouveautés annoncées', 'La série']) {
+    for (const bloc of ['Dernière sortie', 'Prochaine sortie', 'Éditions précédentes', 'Nouveautés de Football Manager 27', 'Mises à jour', 'La série', 'Source :']) {
       expect(shows).toContain(bloc);
     }
     expect(shows).toContain('Infos vérifiées le');

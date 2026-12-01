@@ -2,7 +2,14 @@ import { useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
 import { FcNoobzEtatChargement } from '@/components/fcnoobz-etat-chargement';
 import { useJeuxVideo } from '@/hooks/use-jeux-video';
-import { formatSortie, formatVerifie, siteName, type JeuxVideoData } from '@/lib/jeux-video';
+import {
+  formatSortie,
+  formatVerifie,
+  misesAJourTriees,
+  nouveautesSorties,
+  siteName,
+  type JeuxVideoData,
+} from '@/lib/jeux-video';
 
 const BLUE = '#3aa0ff';
 const GREEN = '#84cc16';
@@ -18,7 +25,14 @@ export function JeuxVideoPage() {
   const paused = fetchStatus === 'paused';
   const loading = isPending || (isError && (isFetching || paused));
   const failed = isError && !isFetching && !paused;
-  const empty = !!data && !isError && !data.prochaineSortie && data.editions.length === 0 && data.nouveautes.length === 0;
+  const empty =
+    !!data &&
+    !isError &&
+    !data.derniereSortie &&
+    !data.prochaineSortie &&
+    data.editions.length === 0 &&
+    data.nouveautes.length === 0 &&
+    data.misesAJour.length === 0;
   const full = !!data && !isError && !empty;
 
   return (
@@ -46,7 +60,7 @@ export function JeuxVideoPage() {
             Jeux vidéo
           </h1>
           <p data-testid="sous-titre-page" className="mt-2 max-w-[60ch] text-sm text-fg-muted">
-            Football Manager : la série et ses prochaines sorties
+            Football Manager : la dernière édition, ses mises à jour et la suite de la série
           </p>
         </header>
       </div>
@@ -77,28 +91,53 @@ export function JeuxVideoPage() {
 }
 
 function Contenu({ data }: { data: JeuxVideoData }) {
-  const { prochaineSortie: sortie } = data;
+  const { derniereSortie: sortie, prochaineSortie: prochaine } = data;
+  const dansLeJeu = nouveautesSorties(data);
+  const misesAJour = misesAJourTriees(data.misesAJour);
   return (
     <>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
         <div className="grid gap-6">
-          <Panel testId="prochaine-sortie" eyebrow={['surtitre-prochaine-sortie', 'À venir']} title={['titre-prochaine-sortie', 'Prochaine sortie']}>
-            {sortie ? (
-              <>
-              <p data-testid="sortie-nom" className="mb-2 font-semibold text-fg-bright">
+          {sortie && (
+            <Panel testId="derniere-sortie" eyebrow={['surtitre-derniere-sortie', 'Sorti']} title={['titre-derniere-sortie', 'Dernière sortie']}>
+              <p data-testid="derniere-sortie-nom" className="mb-2 font-semibold text-fg-bright">
                 {sortie.nom}
               </p>
-              <p
-                data-testid="sortie-date"
-                className={sortie.date ? 'num text-2xl font-bold text-fg-bright' : 'num text-lg font-bold text-fg-muted'}
-              >
-                {formatSortie(sortie.date)}
+              <p data-testid="derniere-sortie-date" className="text-dense text-fg-muted">
+                {sortie.date ? (
+                  <>
+                    Sorti le <span className="num text-2xl font-bold text-fg-bright">{formatSortie(sortie.date)}</span>
+                  </>
+                ) : (
+                  'Date de sortie non relevée'
+                )}
               </p>
               {sortie.plateformes && (
-                <p data-testid="sortie-plateformes" className="mt-2.5 text-dense text-fg-muted">
+                <p data-testid="derniere-sortie-plateformes" className="mt-2.5 text-dense text-fg-muted">
                   {sortie.plateformes}
                 </p>
               )}
+              <SourceLien url={sortie.source} />
+            </Panel>
+          )}
+          <Panel testId="prochaine-sortie" eyebrow={['surtitre-prochaine-sortie', 'À venir']} title={['titre-prochaine-sortie', 'Prochaine sortie']}>
+            {prochaine ? (
+              <>
+              <p data-testid="sortie-nom" className="mb-2 font-semibold text-fg-bright">
+                {prochaine.nom}
+              </p>
+              <p
+                data-testid="sortie-date"
+                className={prochaine.date ? 'num text-2xl font-bold text-fg-bright' : 'num text-lg font-bold text-fg-muted'}
+              >
+                {formatSortie(prochaine.date)}
+              </p>
+              {prochaine.plateformes && (
+                <p data-testid="sortie-plateformes" className="mt-2.5 text-dense text-fg-muted">
+                  {prochaine.plateformes}
+                </p>
+              )}
+              <SourceLien url={prochaine.source} />
               </>
             ) : (
               <VideMessage testId="prochaine-sortie-vide">Aucune sortie annoncée pour le moment.</VideMessage>
@@ -124,7 +163,11 @@ function Contenu({ data }: { data: JeuxVideoData }) {
           </Panel>
         </div>
         <div className="grid gap-6">
-          <Panel testId="nouveautes-annoncees" eyebrow={['surtitre-nouveautes', 'Annoncé']} title={['titre-nouveautes', 'Nouveautés annoncées']}>
+          <Panel
+            testId="nouveautes-annoncees"
+            eyebrow={['surtitre-nouveautes', dansLeJeu ? 'Dans le jeu' : 'Annoncé']}
+            title={['titre-nouveautes', dansLeJeu ? `Nouveautés de ${data.nouveautesEdition}` : 'Nouveautés annoncées']}
+          >
             {data.nouveautes.length === 0 ? (
               <VideMessage testId="nouveautes-vide">Aucune nouveauté annoncée pour le moment.</VideMessage>
             ) : (
@@ -137,11 +180,38 @@ function Contenu({ data }: { data: JeuxVideoData }) {
                   <div data-testid="nouveaute-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
                     {n.description}
                   </div>
+                  <SourceLien url={n.source} />
                 </li>
               ))}
             </ul>
             )}
           </Panel>
+          {sortie && (
+            <Panel testId="mises-a-jour" eyebrow={['surtitre-mises-a-jour', 'Depuis la sortie']} title={['titre-mises-a-jour', 'Mises à jour']}>
+              {misesAJour.length === 0 ? (
+                <VideMessage testId="mises-a-jour-vide">Aucune mise à jour publiée depuis la sortie.</VideMessage>
+              ) : (
+                <ul>
+                  {misesAJour.map((m) => (
+                    <li key={m.version} data-testid="mise-a-jour-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span data-testid="mise-a-jour-version" className="text-sm font-semibold text-fg-bright">
+                          Mise à jour {m.version}
+                        </span>
+                        <span data-testid="mise-a-jour-date" className="num whitespace-nowrap text-dense text-fg-muted">
+                          {formatSortie(m.date)}
+                        </span>
+                      </div>
+                      <div data-testid="mise-a-jour-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
+                        {m.description}
+                      </div>
+                      <SourceLien url={m.source} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          )}
           <SeriePanel />
         </div>
       </div>
@@ -164,6 +234,19 @@ function Contenu({ data }: { data: JeuxVideoData }) {
         . Les dates peuvent changer.
       </p>
     </>
+  );
+}
+
+/** L122 — « Source : site » sous une info, lien vers la page où elle a été lue (rien si la source manque). */
+function SourceLien({ url }: { url?: string }) {
+  if (!url) return null;
+  return (
+    <p data-testid="info-source" className="mt-1 text-petite text-fg-dim">
+      Source :{' '}
+      <a href={url} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: GREEN }}>
+        {siteName(url)}
+      </a>
+    </p>
   );
 }
 

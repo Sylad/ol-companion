@@ -1,25 +1,48 @@
 {
-  "verifieLe": "2026-10-11",
+  "verifieLe": "2026-12-01",
   "sources": [
-    "https://www.footballmanager.com/",
+    "https://www.footballmanager.com/fm27",
+    "https://www.footballmanager.com/news/make-call-football-manager-27-live-across-platforms",
     "https://www.footballmanager.com/news/football-manager-26-launches-4-november",
-    "https://www.footballmanager.com/news/fm24-release-date-confirmed-november-6th"
+    "https://www.footballmanager.com/news/fm24-release-date-confirmed-november-6th",
+    "https://store.steampowered.com/app/4530370/Football_Manager_27/",
+    "https://footballmanager.sega.com/asia-en/info/details/000290.html",
+    "https://www.fmscout.com/a-fm27-update-27.1.1.html"
   ],
-  "prochaineSortie": {
+  "derniereSortie": {
     "nom": "Football Manager 27",
     "date": "2026-11-10",
-    "plateformes": "PC : Steam, Epic Games Store, Microsoft Store"
+    "plateformes": "PC et Mac : Steam, Epic Games Store, Microsoft Store, PC Game Pass · Xbox Series X|S, PS5 · mobile via Netflix · Touch sur Apple Arcade",
+    "source": "https://www.footballmanager.com/news/make-call-football-manager-27-live-across-platforms"
   },
+  "prochaineSortie": null,
   "editions": [
     { "nom": "Football Manager 26", "date": "2025-11-04" },
     { "nom": "Football Manager 24", "date": "2023-11-06" }
   ],
+  "nouveautesEdition": "Football Manager 27",
   "nouveautes": [
-    { "titre": "Train With Purpose", "description": "L’entraînement est revu, avec de nouveaux axes d’équipe et l’efficacité tactique." },
-    { "titre": "Enhanced Match Engine", "description": "Des « Tactical Tweaks » et des améliorations du moteur de match." },
-    { "titre": "Match Day Spectacle", "description": "Une ambiance de match enrichie : foules, météo et éclairage mis à jour." },
-    { "titre": "Un monde plus immersif", "description": "Retour des tirages de coupe et de la journée des transferts, fil d’actualités refondu." },
-    { "titre": "Une interface plus claire", "description": "Moins de clics et une navigation plus intuitive." },
-    { "titre": "Beyond The Pitch", "description": "Un Manager Creator amélioré pour personnaliser son profil." }
+    { "titre": "Your Philosophy On The Pitch", "description": "L’efficacité tactique relie le recrutement et l’entraînement à votre plan de jeu.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "React From The Touchline", "description": "Des « Tactical Tweaks » et des consignes individuelles pour réagir en plein match.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "Match Day Theatre", "description": "Présentation des matchs : foules dynamiques, météo, stades et cinématiques.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "Feel Part Of Something Bigger", "description": "Retour des tirages de coupe et de la journée des transferts.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "Fewer Clicks. Greater Control.", "description": "Une navigation plus intelligente, les décisions clés mises en avant.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "Greater Individuality", "description": "Un Manager Creator et des jeunes joueurs générés plus inclusifs.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "You Call The Shots", "description": "Des outils plus fins, des données de match détaillées et l’éditeur en jeu.", "source": "https://www.footballmanager.com/fm27" },
+    { "titre": "Dominate The Multiplayer Arena", "description": "Shuffle Draft, un mode multijoueur conçu avec la FIFAe.", "source": "https://www.footballmanager.com/fm27" }
+  ],
+  "misesAJour": [
+    {
+      "version": "27.1.1",
+      "date": "2026-11-24",
+      "description": "Correctif : Steam Workshop réparé, moins de cartons jaunes, le classement en direct attend le ralenti du but, lancement bloqué chez quelques joueurs du Microsoft Store corrigé. Une autre mise à jour est prévue en décembre.",
+      "source": "https://www.fmscout.com/a-fm27-update-27.1.1.html"
+    },
+    {
+      "version": "27.1.0",
+      "date": "2026-11-17",
+      "description": "Première mise à jour : plantages corrigés, interface plus fluide, chargements plus rapides sur les PC modestes, meilleurs choix de passe et de dribble en contre-attaque, rendu à 75 % par défaut sur les Mac Retina pour gagner en fluidité.",
+      "source": "https://footballmanager.sega.com/asia-en/info/details/000290.html"
+    }
   ]
 }

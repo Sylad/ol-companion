@@ -1,5 +1,6 @@
 // L25 — page « Jeux vidéo » : types, lecture du fichier statique et écriture des dates.
 // Source : /jeux-video-data/football-manager.json (public/, relu sur footballmanager.com à la main).
+// L122 : l'édition sortie (derniereSortie), ses mises à jour et la source de chaque info (champ `source`).
 
 export interface JeuxVideoEdition {
   nom: string;
@@ -7,12 +8,39 @@ export interface JeuxVideoEdition {
   date: string | null;
 }
 
+/** Adresse de la page où l'info a été lue (L122 : chaque info dit d'où elle vient). */
+type Source = { source?: string };
+
+export interface JeuxVideoMiseAJour {
+  version: string;
+  /** AAAA-MM-JJ */
+  date: string;
+  description: string;
+  source?: string;
+}
+
 export interface JeuxVideoData {
   verifieLe: string;
   sources: string[];
-  prochaineSortie: (JeuxVideoEdition & { plateformes?: string }) | null;
+  /** L122 — édition sortie la plus récente (Football Manager 27 depuis le 10/11/2026). */
+  derniereSortie: (JeuxVideoEdition & { plateformes?: string } & Source) | null;
+  prochaineSortie: (JeuxVideoEdition & { plateformes?: string } & Source) | null;
   editions: { nom: string; date: string }[];
-  nouveautes: { titre: string; description: string }[];
+  /** Nom de l'édition dont parlent les nouveautés ; si c'est la dernière sortie, elles sont « dans le jeu ». */
+  nouveautesEdition: string | null;
+  nouveautes: ({ titre: string; description: string } & Source)[];
+  /** L122 — mises à jour publiées depuis la dernière sortie, la plus récente en tête. */
+  misesAJour: JeuxVideoMiseAJour[];
+}
+
+/** Vrai quand les nouveautés sont celles de l'édition déjà sortie (et non plus des annonces). */
+export function nouveautesSorties(data: Pick<JeuxVideoData, 'derniereSortie' | 'nouveautesEdition'>): boolean {
+  return !!data.derniereSortie && data.nouveautesEdition === data.derniereSortie.nom;
+}
+
+/** Mises à jour triées de la plus récente à la plus ancienne. */
+export function misesAJourTriees(liste: JeuxVideoMiseAJour[]): JeuxVideoMiseAJour[] {
+  return [...liste].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const JEUX_VIDEO_URL = '/jeux-video-data/football-manager.json';
@@ -51,8 +79,11 @@ export async function fetchJeuxVideo(signal?: AbortSignal): Promise<JeuxVideoDat
   return {
     verifieLe: body.verifieLe ?? '',
     sources: body.sources ?? [],
+    derniereSortie: body.derniereSortie ?? null,
     prochaineSortie: body.prochaineSortie ?? null,
     editions: body.editions ?? [],
+    nouveautesEdition: body.nouveautesEdition ?? null,
     nouveautes: body.nouveautes ?? [],
+    misesAJour: body.misesAJour ?? [],
   };
 }

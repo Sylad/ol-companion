@@ -63,7 +63,7 @@ regles:
   - id: R4
     etat: charge
     enonce: >-
-      La page, sous FC Noobz et dans son thème (body.theme-fcnoobz), montre un bloc par édition de Football Manager, la plus récente en tête, titré du nom de l'édition (h2) : « Football Manager 21 », « Football Manager 26 »… calculé depuis son numéro, comme sur la page Jeux vidéo. Dans chaque édition, une carte par club dirigé (h3 : nom du club, puis « N saisons · M titres »), et une ligne par saison dans l'ordre chronologique : saison, division, place ; dans une carte étroite (téléphone), saison et place sur une ligne, la division dessous sur toute la largeur, pour qu'une place longue ne la coupe pas (revue UX m4). Les cartes des clubs sont sur deux colonnes à 1440 px, empilées au téléphone.
+      La page, sous FC Noobz et dans son thème (body.theme-fcnoobz), montre un bloc par édition de Football Manager, la plus récente en tête, titré du nom de l'édition (h2) : « Football Manager 21 », « Football Manager 26 », « Football Manager 27 » (L122, même import local que les autres éditions)… calculé depuis son numéro, comme sur la page Jeux vidéo. Dans chaque édition, une carte par club dirigé (h3 : nom du club, puis « N saisons · M titres »), et une ligne par saison dans l'ordre chronologique : saison, division, place ; dans une carte étroite (téléphone), saison et place sur une ligne, la division dessous sur toute la largeur, pour qu'une place longue ne la coupe pas (revue UX m4). Les cartes des clubs sont sur deux colonnes à 1440 px, empilées au téléphone.
     message: ~
     champs: [edition, edition-nom, club, club-nom, club-resume, saison-ligne, saison-annee, saison-division, saison-place]
     statut: sourcee
