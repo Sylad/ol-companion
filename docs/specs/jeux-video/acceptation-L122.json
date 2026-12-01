@@ -4,7 +4,7 @@
   "fichiers": [
     "frontend/src/routes/jeux-video.acceptation-L122.test.tsx"
   ],
-  "vert": false,
+  "vert": true,
   "empreintes": {
     "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "774309f5fb0b2042f88e0d4fd59813f56dbfce2a"
   }
