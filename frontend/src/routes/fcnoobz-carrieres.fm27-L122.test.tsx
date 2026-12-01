@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider, createMemoryHistory, createRootRoute, createRouter } from '@tanstack/react-router';
 import { FcNoobzCarrieresPage } from './fcnoobz-carrieres';
-// @ts-expect-error — module JS de l'import local, sans types
 import { fusionnerReleves } from '../../scripts/fcnoobz-import.mjs';
 import exempleFm26 from '../../scripts/fcnoobz-releve-exemple.json';
 import releveFm27 from '../../scripts/fixtures/fcnoobz-releve-fm27-L122.json';
@@ -16,7 +15,7 @@ const publie = fusionnerReleves([exempleFm26, releveFm27], '2026-12-01');
 afterEach(() => vi.unstubAllGlobals());
 
 async function renderPage() {
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => publie })));
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(publie) })));
   const router = createRouter({
     routeTree: createRootRoute({ component: FcNoobzCarrieresPage }),
     history: createMemoryHistory({ initialEntries: ['/fcnoobz/carrieres'] }),

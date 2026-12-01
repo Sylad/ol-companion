@@ -33,7 +33,7 @@ const DATA = {
 afterEach(() => vi.unstubAllGlobals());
 
 async function renderAvec(data: unknown) {
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => data })));
+  vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(data) })));
   const Comp = Object.values(page).find((v) => typeof v === 'function') as () => JSX.Element;
   const router = createRouter({
     routeTree: createRootRoute({ component: Comp }),

@@ -5,6 +5,7 @@ import { useJeuxVideo } from '@/hooks/use-jeux-video';
 import {
   formatSortie,
   formatVerifie,
+  jeuxVideoVide,
   misesAJourTriees,
   nouveautesSorties,
   siteName,
@@ -25,14 +26,7 @@ export function JeuxVideoPage() {
   const paused = fetchStatus === 'paused';
   const loading = isPending || (isError && (isFetching || paused));
   const failed = isError && !isFetching && !paused;
-  const empty =
-    !!data &&
-    !isError &&
-    !data.derniereSortie &&
-    !data.prochaineSortie &&
-    data.editions.length === 0 &&
-    data.nouveautes.length === 0 &&
-    data.misesAJour.length === 0;
+  const empty = !!data && !isError && jeuxVideoVide(data);
   const full = !!data && !isError && !empty;
 
   return (

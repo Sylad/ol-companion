@@ -33,6 +33,17 @@ export interface JeuxVideoData {
   misesAJour: JeuxVideoMiseAJour[];
 }
 
+/** R3 — rien à montrer : ni sortie (dernière ou prochaine), ni édition, ni nouveauté, ni mise à jour. */
+export function jeuxVideoVide(data: JeuxVideoData): boolean {
+  return (
+    !data.derniereSortie &&
+    !data.prochaineSortie &&
+    data.editions.length === 0 &&
+    data.nouveautes.length === 0 &&
+    data.misesAJour.length === 0
+  );
+}
+
 /** Vrai quand les nouveautés sont celles de l'édition déjà sortie (et non plus des annonces). */
 export function nouveautesSorties(data: Pick<JeuxVideoData, 'derniereSortie' | 'nouveautesEdition'>): boolean {
   return !!data.derniereSortie && data.nouveautesEdition === data.derniereSortie.nom;
