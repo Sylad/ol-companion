@@ -107,17 +107,18 @@ describe('R9 — nouveautés et mises à jour', () => {
 });
 
 describe('R10 — source de chaque info', () => {
+  // L276 (revue UX de L122, m2) : une seule ligne Source au pied de chaque bloc, qui cite chaque page lue.
   it("R10 — chaque info renvoie à la page où elle a été lue", async () => {
     await renderAvec(DATA);
-    const lien = (el: HTMLElement) => within(within(el).getByTestId('info-source')).getByRole('link');
-    expect(lien(tid('derniere-sortie'))).toHaveAttribute('href', SRC_SORTIE);
-    expect(lien(tid('derniere-sortie'))).toHaveTextContent('footballmanager.com');
-    expect(lien(screen.getAllByTestId('nouveaute-ligne')[0])).toHaveAttribute('href', SRC_NOUV);
-    const maj = screen.getAllByTestId('mise-a-jour-ligne');
-    expect(lien(maj[0])).toHaveAttribute('href', SRC_MAJ2);
-    expect(lien(maj[0])).toHaveTextContent('fmscout.com');
-    expect(lien(maj[1])).toHaveAttribute('href', SRC_MAJ1);
-    for (const a of screen.getAllByTestId('info-source').map((p) => within(p).getByRole('link'))) {
+    const ligne = (id: string) => within(tid(id)).getByTestId('info-source');
+    const liens = (id: string) => within(ligne(id)).getAllByRole('link');
+    expect(liens('derniere-sortie').map((a) => a.getAttribute('href'))).toEqual([SRC_SORTIE]);
+    expect(liens('derniere-sortie')[0]).toHaveTextContent('footballmanager.com');
+    expect(liens('nouveautes-annoncees').map((a) => a.getAttribute('href'))).toEqual([SRC_NOUV]);
+    expect(liens('mises-a-jour').map((a) => a.getAttribute('href'))).toEqual([SRC_MAJ2, SRC_MAJ1]);
+    expect(ligne('mises-a-jour')).toHaveTextContent('27.1.1 : fmscout.com');
+    expect(ligne('mises-a-jour')).toHaveTextContent('27.1.0 : footballmanager.sega.com');
+    for (const a of screen.getAllByTestId('info-source').flatMap((p) => within(p).getAllByRole('link'))) {
       expect(a).toHaveAttribute('target', '_blank');
       expect(a).toHaveAttribute('rel', expect.stringContaining('noopener'));
     }
@@ -126,6 +127,7 @@ describe('R10 — source de chaque info', () => {
   it("R10 — une info sans source n'a pas de ligne Source", async () => {
     await renderAvec(DATA);
     expect(within(screen.getAllByTestId('nouveaute-ligne')[1]).queryByTestId('info-source')).toBeNull();
+    expect(within(tid('nouveautes-annoncees')).getByTestId('info-source')).not.toHaveTextContent('Nouveauté B');
   });
 });
 

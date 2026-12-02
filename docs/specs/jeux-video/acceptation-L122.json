@@ -6,6 +6,17 @@
   ],
   "vert": true,
   "empreintes": {
-    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "774309f5fb0b2042f88e0d4fd59813f56dbfce2a"
-  }
+    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "eb3cdb1f3e2fcca041e3f15cfbc1e66d0015e90b"
+  },
+  "resceaux": [
+    {
+      "test": "frontend/src/routes/jeux-video.acceptation-L122.test.tsx",
+      "raison": "L276 (revue UX de L122, m2) remplace la ligne « Source » de chaque info par une seule ligne au pied de chaque bloc, qui cite chaque page avec ses infos ; R10 vérifie donc les liens de la ligne de chaque bloc au lieu de ceux de chaque ligne, les autres assertions sont intactes",
+      "date": "2026-12-02",
+      "avant": "774309f5fb0b2042f88e0d4fd59813f56dbfce2a",
+      "apres": "eb3cdb1f3e2fcca041e3f15cfbc1e66d0015e90b",
+      "porteur": "L276",
+      "ficheAmendee": "6f5aa70"
+    }
+  ]
 }
