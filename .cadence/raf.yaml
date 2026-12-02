@@ -3273,6 +3273,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-02, sha: 1740b7c427c89c7f65ef52c68f2b39391b9d9130 }
     created: 2026-12-01
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme — 0 bloquant, 0 majeur, 3 mineurs, rescellement L122 justifié (tmp/lead/revue-L276.md)", commit: 1740b7c427c89c7f65ef52c68f2b39391b9d9130 }
