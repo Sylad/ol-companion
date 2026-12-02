@@ -56,7 +56,7 @@ champs:
   - { id: mise-a-jour-date, libelle: Date de publication de la mise à jour, type: texte, source: "misesAJour[].date", obligatoire: false }
   - { id: mise-a-jour-description, libelle: Contenu de la mise à jour, type: texte, source: "misesAJour[].description", obligatoire: false }
   - { id: mises-a-jour-vide, libelle: Message du bloc des mises à jour sans mise à jour, type: texte, source: statique, obligatoire: false }
-  - { id: info-source, libelle: "« Source : site » sous une info (lien vers la page lue)", type: lien, source: "derniereSortie.source, prochaineSortie.source, nouveautes[].source, misesAJour[].source", obligatoire: false }
+  - { id: info-source, libelle: "« Source : site » au pied d'un bloc, une seule par bloc (liens vers les pages lues, L276)", type: lien, source: "derniereSortie.source, prochaineSortie.source, nouveautes[].source, misesAJour[].source", obligatoire: false }
   - { id: tuile-jeux-video, libelle: Tuile « Jeux vidéo » de la page /fcnoobz, type: lien, source: statique, obligatoire: true }
   - { id: entree-navigation, libelle: Entrée « FC Noobz » de la barre latérale, active sur cette page, type: lien, source: statique, obligatoire: true }
   - { id: bouton-plus, libelle: Bouton « Plus » de la barre du bas, actif sur cette page, type: bouton, source: statique, obligatoire: true }
@@ -91,7 +91,7 @@ regles:
   - id: R4
     etat: charge
     enonce: >-
-      La page, sous FC Noobz et dans son thème (vert/bleu électrique, body.theme-fcnoobz, seule exception à la palette OL), montre quatre blocs : « Prochaine sortie », « Éditions précédentes », « Nouveautés annoncées » et « La série » (présentation statique de Football Manager), plus, une fois une édition sortie, « Dernière sortie » et « Mises à jour » (R8, R9). Sur deux colonnes à 1440 px (sorties et éditions à gauche, nouveautés, mises à jour et série à droite), empilés au téléphone. Elle porte un lien de retour « ← FC Noobz » et sa vérification (R5).
+      La page, sous FC Noobz et dans son thème (vert/bleu électrique, body.theme-fcnoobz, seule exception à la palette OL), montre quatre blocs : « Prochaine sortie », « Éditions précédentes », « Nouveautés annoncées » et « La série » (présentation statique de Football Manager), plus, une fois une édition sortie, « Dernière sortie » et « Mises à jour » (R8, R9). Sur deux colonnes à 1440 px (à gauche « Dernière sortie », « Mises à jour » juste dessous, « Prochaine sortie » et éditions ; à droite nouveautés et série), empilés au téléphone. L276 (revue UX de L122, m1) : « Mises à jour » était à droite sous les nouveautés et la colonne de gauche finissait ~750 px avant la droite ; à 1280 et 1440 px, avec le fichier publié, aucun vide de plus de 200 px entre deux blocs de la colonne gauche ni entre son dernier bloc et la ligne de vérification (mesure de boîtes dans Chromium, tests-navigateur/jeux-video-colonnes-L276.test.ts). Elle porte un lien de retour « ← FC Noobz » et sa vérification (R5).
       Les données sont un fichier JSON statique du frontend, relu sur des sources en ligne au moment de coder (jamais de mémoire), sans appel au backend ni à un service externe depuis le navigateur.
     message: ~
     champs: [surtitre-page, titre-page, sous-titre-page, lien-retour, prochaine-sortie, surtitre-prochaine-sortie, titre-prochaine-sortie, sortie-nom, sortie-date, sortie-plateformes, editions, surtitre-editions, titre-editions, edition-ligne, edition-nom, edition-date, nouveautes-annoncees, surtitre-nouveautes, titre-nouveautes, nouveaute-ligne, nouveaute-titre, nouveaute-description, serie, surtitre-serie, titre-serie, serie-presentation]
@@ -130,12 +130,12 @@ regles:
   - id: R8
     etat: charge
     enonce: >-
-      Quand une édition est sortie (derniereSortie renseignée : Football Manager 27, sorti le 10/11/2026), un bloc « Dernière sortie » (surtitre « Sorti ») vient en tête de la colonne de gauche, au-dessus de « Prochaine sortie » : nom, « Sorti le Mar. 10/11/2026 », plateformes. L'édition sortie ne figure plus dans « Prochaine sortie », qui affiche son message de R7 tant que l'édition suivante n'est pas annoncée. Sans derniereSortie, le bloc est absent (page de L25 inchangée).
+      Quand une édition est sortie (derniereSortie renseignée : Football Manager 27, sorti le 10/11/2026), un bloc « Dernière sortie » (surtitre « Sorti ») vient en tête de la colonne de gauche, au-dessus de « Prochaine sortie » : nom, « Sorti le Mar. 10/11/2026 », plateformes. Les plateformes sont celles que nomme la page citée en source, dans ses mots (L276, revue UX de L122, m3 : l'article du 10/11/2026 dit « Xbox, PS5 », pas « Xbox Series X|S » ; extrait relevé dans frontend/src/test/fixtures/fm27-plateformes-source-L276.json, comparé au fichier publié). L'édition sortie ne figure plus dans « Prochaine sortie », qui affiche son message de R7 tant que l'édition suivante n'est pas annoncée. Sans derniereSortie, le bloc est absent (page de L25 inchangée).
     message: "Sorti le"
     champs: [derniere-sortie, surtitre-derniere-sortie, titre-derniere-sortie, derniere-sortie-nom, derniere-sortie-date, derniere-sortie-plateformes, prochaine-sortie-vide]
     statut: sourcee
     source: "décision de Sylvain du 01-12 (lot L122) : « FM27 passe de “à venir” à “sorti” (sortie le 10-11-2026) » ; date lue le 01-12 sur footballmanager.com/news/make-call-football-manager-27-live-across-platforms (10.11.26) et la page Steam (Released 10 Nov, 2026)"
-    tests: ["R8 — édition sortie : bloc « Dernière sortie » avec nom, date et plateformes", "R8 — l'édition sortie n'est plus « à venir »", "R8 — sans dernière sortie, pas de bloc"]
+    tests: ["R8 — édition sortie : bloc « Dernière sortie » avec nom, date et plateformes", "R8 — l'édition sortie n'est plus « à venir »", "R8 — sans dernière sortie, pas de bloc", "R8 — plateformes égales à celles de la page citée"]
   - id: R9
     etat: charge
     enonce: >-
@@ -148,12 +148,13 @@ regles:
   - id: R10
     etat: charge
     enonce: >-
-      Chaque info lue en ligne dit sa source : sous la dernière sortie, la prochaine sortie, chaque nouveauté et chaque mise à jour, une ligne « Source : <site> » est un lien (nouvel onglet) vers la page où l'info a été lue ; une info sans source n'a pas de ligne. La ligne source-verification (R5) nomme en plus chaque site consulté.
+      Chaque info lue en ligne dit sa source, en UNE ligne au pied de son bloc (L276, revue UX de L122, m2 : huit lignes « Source : footballmanager.com » identiques sous les nouveautés) : « Source : <site> » quand toutes les infos du bloc viennent de la même page, sinon « Sources : » puis, pour chaque page, les infos qu'elle porte et son lien (« 27.1.1 : fmscout.com · 27.1.0 : footballmanager.sega.com ») ; chaque lien mène à la page où l'info a été lue. Un bloc dont aucune info n'a de source n'a pas de ligne ; une info sans source n'est citée dans aucune. La ligne source-verification (R5) nomme en plus chaque site consulté.
+      Chaque lien qui ouvre un nouvel onglet (target=_blank, rel noopener) le dit (L276, m4 ; WCAG 3.2.5, technique G201) : nom accessible « <site> (s'ouvre dans un nouvel onglet) », qui commence par le texte visible (WCAG 2.5.3), et icône de lien externe à côté du texte.
     message: "Source :"
     champs: [info-source, source-verification]
     statut: sourcee
-    source: "décision de Sylvain du 01-12 (lot L122) : « chaque info avec sa source »"
-    tests: ["R10 — chaque info renvoie à la page où elle a été lue", "R10 — une info sans source n'a pas de ligne Source"]
+    source: "décision de Sylvain du 01-12 (lot L122) : « chaque info avec sa source » ; L276 : constats m2 et m4 de la revue UX de L122 (une ligne Source par bloc, nouvel onglet annoncé)"
+    tests: ["R10 — chaque info renvoie à la page où elle a été lue", "R10 — une info sans source n'a pas de ligne Source", "R10 — un seul élément Source par bloc", "R10 — chaque lien target=_blank annonce le nouvel onglet"]
 
 actions:
   - { id: A1, declencheur: ~, appel: "GET /jeux-video-data/football-manager.json", regles: [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10] }
