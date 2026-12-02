@@ -3291,6 +3291,13 @@ lots:
     repos: [ { path: ../claude-code-codex, cite: ol-companion } ]
     notes:
       - { date: 2026-12-02, text: "Livraison 1740b7c : titres publics livrés « Jeux vidéo : page Football Manager mieux rangée, une seule source par bloc ». Article : ../claude-code-codex/frontend/src/pages/case-studies/ol-companion.astro. Sections à relire : (aucun titre trouvé : relire tout l'article). Réécrire ce que ces changements rendent faux ou incomplet, sans rien inventer ; les commits du dépôt ../claude-code-codex citent le lot et « ol-companion »." }
+  - id: L278
+    title: "Page Jeux vidéo, suite de L276 (sous-tâche L276/t1 et revue UX) : ligne Source d'un bloc — une info sans source ne doit pas paraître sourcée par la seule page citée (jeux-video.tsx:239, lib/jeux-video.ts:89) ; assertion acceptation-L122.test.tsx:129 qui ne peut plus échouer ; fixture plateformes qui cite un test inexistant ; vide de 221 px sous « La série » (colonne droite, 1280 px) ; U+202F devant « : » (« Touch / : Apple Arcade », « 27.1.0 : » détaché du lien)"
+    status: doing
+    estimate: 1
+    visible: true
+    created: 2026-12-02
+    started: 2026-12-02
 acknowledged:
   - { sha: 07222c4db2ec925bef17f0770402ae9031082279, subject: "plan: L69 fait (orchestrate.ux, suite de cadence L95)", date: 2026-10-08, reason: "citation d'un lot cadence (L95), pas d'un lot de ce plan" }
   - { sha: c9ce4840eb33bb05514715bbe22df0684cb71495, subject: "plan: acquitte 07222c4 (citation du lot cadence L95), raf check vert", date: 2026-10-08, reason: commit de plan qui cite l'id d'un autre dépôt dans son message }
