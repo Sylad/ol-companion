@@ -925,8 +925,9 @@
     {
       "id": "L278",
       "title": "Jeux vidéo : une info sans source le dit, colonnes alignées sur grand écran",
-      "status": "doing",
-      "started": "2026-12-02"
+      "status": "done",
+      "started": "2026-12-02",
+      "finished": "2026-12-02"
     }
   ]
 }
