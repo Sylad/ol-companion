@@ -913,8 +913,9 @@
     {
       "id": "L276",
       "title": "Jeux vidéo : page Football Manager mieux rangée, une seule source par bloc",
-      "status": "doing",
+      "status": "done",
       "started": "2026-12-02",
+      "finished": "2026-12-02",
       "tasks": [
         {
           "status": "todo"
