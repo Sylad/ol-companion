@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
+import { ExternalLink } from 'lucide-react';
 import { FcNoobzEtatChargement } from '@/components/fcnoobz-etat-chargement';
 import { useJeuxVideo } from '@/hooks/use-jeux-video';
 import {
@@ -9,6 +10,7 @@ import {
   misesAJourTriees,
   nouveautesSorties,
   siteName,
+  sourcesParPage,
   type JeuxVideoData,
 } from '@/lib/jeux-video';
 
@@ -111,7 +113,33 @@ function Contenu({ data }: { data: JeuxVideoData }) {
                   {sortie.plateformes}
                 </p>
               )}
-              <SourceLien url={sortie.source} />
+              <SourcesBloc infos={[{ url: sortie.source }]} />
+            </Panel>
+          )}
+          {sortie && (
+            <Panel testId="mises-a-jour" eyebrow={['surtitre-mises-a-jour', 'Depuis la sortie']} title={['titre-mises-a-jour', 'Mises à jour']}>
+              {misesAJour.length === 0 ? (
+                <VideMessage testId="mises-a-jour-vide">Aucune mise à jour publiée depuis la sortie.</VideMessage>
+              ) : (
+                <ul>
+                  {misesAJour.map((m) => (
+                    <li key={m.version} data-testid="mise-a-jour-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <span data-testid="mise-a-jour-version" className="text-sm font-semibold text-fg-bright">
+                          Mise à jour {m.version}
+                        </span>
+                        <span data-testid="mise-a-jour-date" className="num whitespace-nowrap text-dense text-fg-muted">
+                          {formatSortie(m.date)}
+                        </span>
+                      </div>
+                      <div data-testid="mise-a-jour-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
+                        {m.description}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <SourcesBloc infos={misesAJour.map((m) => ({ libelle: m.version, url: m.source }))} />
             </Panel>
           )}
           <Panel testId="prochaine-sortie" eyebrow={['surtitre-prochaine-sortie', 'À venir']} title={['titre-prochaine-sortie', 'Prochaine sortie']}>
@@ -131,7 +159,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
                   {prochaine.plateformes}
                 </p>
               )}
-              <SourceLien url={prochaine.source} />
+              <SourcesBloc infos={[{ url: prochaine.source }]} />
               </>
             ) : (
               <VideMessage testId="prochaine-sortie-vide">Aucune sortie annoncée pour le moment.</VideMessage>
@@ -167,45 +195,19 @@ function Contenu({ data }: { data: JeuxVideoData }) {
             ) : (
             <ul>
               {data.nouveautes.map((n) => (
-                <li key={n.titre} data-testid="nouveaute-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0">
+                <li key={n.titre} data-testid="nouveaute-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
                   <div data-testid="nouveaute-titre" className="text-sm font-semibold text-fg-bright">
                     {n.titre}
                   </div>
                   <div data-testid="nouveaute-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
                     {n.description}
                   </div>
-                  <SourceLien url={n.source} />
                 </li>
               ))}
             </ul>
             )}
+            <SourcesBloc infos={data.nouveautes.map((n) => ({ libelle: n.titre, url: n.source }))} />
           </Panel>
-          {sortie && (
-            <Panel testId="mises-a-jour" eyebrow={['surtitre-mises-a-jour', 'Depuis la sortie']} title={['titre-mises-a-jour', 'Mises à jour']}>
-              {misesAJour.length === 0 ? (
-                <VideMessage testId="mises-a-jour-vide">Aucune mise à jour publiée depuis la sortie.</VideMessage>
-              ) : (
-                <ul>
-                  {misesAJour.map((m) => (
-                    <li key={m.version} data-testid="mise-a-jour-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0">
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                        <span data-testid="mise-a-jour-version" className="text-sm font-semibold text-fg-bright">
-                          Mise à jour {m.version}
-                        </span>
-                        <span data-testid="mise-a-jour-date" className="num whitespace-nowrap text-dense text-fg-muted">
-                          {formatSortie(m.date)}
-                        </span>
-                      </div>
-                      <div data-testid="mise-a-jour-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
-                        {m.description}
-                      </div>
-                      <SourceLien url={m.source} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Panel>
-          )}
           <SeriePanel />
         </div>
       </div>
@@ -218,9 +220,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
             {premiereAdresseParSite(data.sources).map((s, i) => (
               <span key={s}>
                 {i > 0 && ', '}
-                <a href={s} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: GREEN }}>
-                  {siteName(s)}
-                </a>
+                <LienExterne url={s} />
               </span>
             ))}
           </>
@@ -231,16 +231,51 @@ function Contenu({ data }: { data: JeuxVideoData }) {
   );
 }
 
-/** L122 — « Source : site » sous une info, lien vers la page où elle a été lue (rien si la source manque). */
-function SourceLien({ url }: { url?: string }) {
-  if (!url) return null;
+/**
+ * L276 (revue UX de L122, m2) — une seule ligne Source au pied d'un bloc : « Source : site » si toutes ses infos
+ * viennent de la même page, sinon « Sources : 27.1.1 : site · 27.1.0 : site » (chaque page avec les infos qu'elle porte).
+ * Rien si aucune info du bloc n'a de source.
+ */
+function SourcesBloc({ infos }: { infos: { libelle?: string; url?: string }[] }) {
+  const pages = sourcesParPage(infos);
+  if (pages.length === 0) return null;
   return (
-    <p data-testid="info-source" className="mt-1 text-petite text-fg-dim">
-      Source :{' '}
-      <a href={url} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: GREEN }}>
-        {siteName(url)}
-      </a>
+    <p data-testid="info-source" className="mt-3 border-t border-border pt-2.5 text-petite text-fg-dim">
+      {pages.length === 1 ? (
+        <>
+          Source : <LienExterne url={pages[0].url} />
+        </>
+      ) : (
+        <>
+          Sources :{' '}
+          {pages.map((p, i) => (
+            <span key={p.url}>
+              {i > 0 && ' · '}
+              {p.libelles.join(', ')} : <LienExterne url={p.url} />
+            </span>
+          ))}
+        </>
+      )}
     </p>
+  );
+}
+
+/** L276 (m4) — lien vers une page lue, ouvert dans un nouvel onglet, qui le dit (nom accessible et icône). */
+function LienExterne({ url }: { url: string }) {
+  const site = siteName(url);
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${site} (s’ouvre dans un nouvel onglet)`}
+      title="S’ouvre dans un nouvel onglet"
+      className="inline-flex items-baseline gap-0.5 underline"
+      style={{ color: GREEN }}
+    >
+      {site}
+      <ExternalLink aria-hidden="true" className="h-3 w-3 shrink-0 self-center" />
+    </a>
   );
 }
 

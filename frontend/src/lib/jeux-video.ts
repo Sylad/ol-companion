@@ -82,6 +82,21 @@ export function siteName(url: string): string {
   }
 }
 
+/**
+ * L276 — sources d'un bloc regroupées par page, dans l'ordre d'apparition : chaque page avec les libellés des infos
+ * qu'elle porte. Une info sans source n'est citée nulle part.
+ */
+export function sourcesParPage(infos: { libelle?: string; url?: string }[]): { url: string; libelles: string[] }[] {
+  const pages = new Map<string, string[]>();
+  for (const { libelle, url } of infos) {
+    if (!url) continue;
+    const libelles = pages.get(url) ?? [];
+    if (libelle) libelles.push(libelle);
+    pages.set(url, libelles);
+  }
+  return [...pages].map(([url, libelles]) => ({ url, libelles }));
+}
+
 export async function fetchJeuxVideo(signal?: AbortSignal): Promise<JeuxVideoData> {
   const res = await fetch(JEUX_VIDEO_URL, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);

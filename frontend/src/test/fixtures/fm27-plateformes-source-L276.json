@@ -1,0 +1,14 @@
+{
+  "_note": "L276 (revue UX de L122, m3) — passages de la page citée en source de derniereSortie qui nomment les plateformes de FM27, relevés mot pour mot le 2026-12-02. `plateformes` = chaque plateforme ou boutique nommée dans ces passages, dans les mots de la page ; jeux-video.plateformes-L276.test.ts compare le fichier publié à cette liste.",
+  "url": "https://www.footballmanager.com/news/make-call-football-manager-27-live-across-platforms",
+  "date": "10.11.26",
+  "luLe": "2026-12-02",
+  "passages": [
+    "Play FM27 PC/Mac, FM27 Console, FM27 Touch and FM27 Mobile now",
+    "Download now on Steam, Epic Games, the Microsoft Store, Xbox Game Pass and PC Game Pass",
+    "Now available on Xbox, PS5 and via Xbox Game Pass.",
+    "Get FM27 Touch on Apple Arcade now",
+    "available exclusively to Netflix subscribers"
+  ],
+  "plateformes": ["PC/Mac", "Steam", "Epic Games", "Microsoft Store", "Xbox Game Pass", "PC Game Pass", "Console", "Xbox", "PS5", "Touch", "Apple Arcade", "Mobile", "Netflix"]
+}

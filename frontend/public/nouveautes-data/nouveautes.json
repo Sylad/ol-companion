@@ -1,7 +1,22 @@
 {
   "project": "ol-companion",
-  "generated": "2026-11-28 15:40",
+  "generated": "2026-12-02 07:45",
   "entries": [
+    {
+      "slug": "2026-12-02-jeux-video-page-football-manager-mieux-rangee-une-seule-source-par-bloc",
+      "title": "Jeux vidéo : page Football Manager mieux rangée, une seule source par bloc",
+      "date": "2026-12-02",
+      "lots": [
+        "L276"
+      ],
+      "captures": [
+        "captures/jeux-video-L276.png"
+      ],
+      "alts": [
+        "Page Jeux vidéo sur grand écran : à gauche, Dernière sortie (Football Manager 27, sorti le mardi 10/11/2026, plateformes PC/Mac, console Xbox et PS5, Touch sur Apple Arcade, Mobile sur Netflix), juste dessous Mises à jour (27.1.1 et 27.1.0) puis Prochaine sortie et Éditions précédentes ; à droite, les huit nouveautés de Football Manager 27 puis la présentation de la série. Chaque bloc finit par une seule ligne Source, avec une icône de lien externe"
+      ],
+      "html": "<p>Sur la page Jeux vidéo de FC Noobz, les mises à jour de Football Manager 27 sont désormais juste sous « Dernière sortie », dans la colonne de gauche : sur grand écran, cette colonne ne laisse plus de grand vide à côté de la liste des nouveautés.</p>\n<p>Chaque bloc se termine par une seule ligne « Source », au lieu d'une ligne par info : les huit nouveautés, lues sur la même page, n'affichent plus huit fois « Source : footballmanager.com ». Quand les infos d'un bloc viennent de pages différentes, la ligne dit laquelle vient d'où (« 27.1.1 : fmscout.com · 27.1.0 : footballmanager.sega.com »).</p>\n<p>Les plateformes de Football Manager 27 reprennent les mots de l'article cité en source : PC/Mac (Steam, Epic Games, Microsoft Store, Xbox Game Pass, PC Game Pass), console (Xbox, PS5), Touch sur Apple Arcade et Mobile sur Netflix.</p>\n<p>Les liens vers les sources portent une icône de lien externe, et un lecteur d'écran annonce qu'ils s'ouvrent dans un nouvel onglet.</p>"
+    },
     {
       "slug": "2026-11-28-carte-ligue-1-des-marqueurs-qui-se-detachent-aussi-sur-la-carte-claire",
       "title": "Carte Ligue 1 : des marqueurs qui se détachent aussi sur la carte claire",
