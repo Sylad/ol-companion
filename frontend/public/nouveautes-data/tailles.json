@@ -655,6 +655,10 @@
     1440,
     1400
   ],
+  "captures/jeux-video-L278.png": [
+    1280,
+    1338
+  ],
   "captures/joueur-sans-minute-1440.png": [
     1440,
     800
@@ -714,9 +718,5 @@
   "captures/player-badges-L142.png": [
     1126,
     193
-  ],
-  "captures/jeux-video-L278.png": [
-    1280,
-    1338
   ]
 }
