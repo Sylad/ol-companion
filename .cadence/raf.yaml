@@ -3275,6 +3275,9 @@ lots:
     visible: true
     created: 2026-12-01
     started: 2026-12-02
+    review: { date: 2026-12-02, verdict: "conforme — 0 bloquant, 0 majeur, 3 mineurs, rescellement L122 justifié (tmp/lead/revue-L276.md)", commit: null }
+    tasks:
+      - { id: t1, title: "Ligne Source d'un bloc : une info sans source ne doit pas paraître sourcée par la seule page citée (jeux-video.tsx:239, lib/jeux-video.ts:89) ; assertion d'acceptation-L122.test.tsx:129 qui ne peut plus échouer ; fixture plateformes qui cite un test inexistant (revue L276)", status: todo }
 acknowledged:
   - { sha: 07222c4db2ec925bef17f0770402ae9031082279, subject: "plan: L69 fait (orchestrate.ux, suite de cadence L95)", date: 2026-10-08, reason: "citation d'un lot cadence (L95), pas d'un lot de ce plan" }
   - { sha: c9ce4840eb33bb05514715bbe22df0684cb71495, subject: "plan: acquitte 07222c4 (citation du lot cadence L95), raf check vert", date: 2026-10-08, reason: commit de plan qui cite l'id d'un autre dépôt dans son message }
