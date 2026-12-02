@@ -3302,7 +3302,7 @@ lots:
     started: 2026-12-02
     notes:
       - { date: 2026-12-02, text: "test d'acceptation rescellé (lot livré L122, frontend/src/routes/jeux-video.acceptation-L122.test.tsx, fiche amendée en adb1f0e) : revue de code de L276 (m2) : l'assertion de la ligne 129 ne pouvait pas échouer ; remplacée en L278 par des assertions qui tombent sur le code d'avant (mutation vérifiée par la revue de L278). Rescellé par le lead, pas par la session qui code." }
-    review: { date: 2026-12-02, verdict: "conforme — tmp/lead/revue-L278.md : 0 bloquant, 0 majeur ; notes : branche autres infos sans test (jeux-video.tsx:281), Contenu 149 lignes (base figée), acceptation L122 rescellée par le lead", commit: 9ede71f012b1e4274e299a960a961477cf6ef772 }
+    review: { date: 2026-12-02, verdict: "conforme — 3337f1b relu par le lead : données des Nouveautés régénérées (horodatage et tailles seulement), après la revue de code tmp/lead/revue-L278.md", commit: 3337f1b6dc5b7e981cbdd023ab7b7ce2c35cee54 }
     ux: { date: 2026-12-02, verdict: "conforme — tmp/lead/ux-L278.md : 0 bloquant, 0 majeur, 1 mineur (Nouveautés : une seule source manquante fait lister 7 titres, ligne Source 107 px à 390 ; à trancher dans la fiche R10) ; axe 0 violation 390/1280/1920" }
     finished: 2026-12-02
 acknowledged:
