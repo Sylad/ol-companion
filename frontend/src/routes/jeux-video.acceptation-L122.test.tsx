@@ -124,10 +124,16 @@ describe('R10 — source de chaque info', () => {
     }
     expect(tid('source-verification')).toHaveTextContent('footballmanager.com, footballmanager.sega.com, fmscout.com');
   });
-  it("R10 — une info sans source n'a pas de ligne Source", async () => {
+  // L278 (revue de code de L276, m1 et m2) : depuis L276 aucune ligne d'info ne porte de Source, l'ancienne assertion
+  // ne pouvait plus échouer. Une info sans source n'est attribuée à aucune page : la ligne du bloc le dit.
+  it("R10 — une info sans source n'est attribuée à aucune page", async () => {
     await renderAvec(DATA);
-    expect(within(screen.getAllByTestId('nouveaute-ligne')[1]).queryByTestId('info-source')).toBeNull();
-    expect(within(tid('nouveautes-annoncees')).getByTestId('info-source')).not.toHaveTextContent('Nouveauté B');
+    const ligne = within(tid('nouveautes-annoncees')).getByTestId('info-source');
+    expect(ligne).not.toHaveTextContent(/^Source : /);
+    expect(ligne).toHaveTextContent(/Nouveauté A : footballmanager\.com/);
+    expect(ligne).toHaveTextContent(/Nouveauté B : source non relevée/);
+    expect(ligne).not.toHaveTextContent(/Nouveauté B[^·]*footballmanager\.com/);
+    expect(within(ligne).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([SRC_NOUV]);
   });
 });
 

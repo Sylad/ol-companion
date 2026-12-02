@@ -148,13 +148,13 @@ regles:
   - id: R10
     etat: charge
     enonce: >-
-      Chaque info lue en ligne dit sa source, en UNE ligne au pied de son bloc (L276, revue UX de L122, m2 : huit lignes « Source : footballmanager.com » identiques sous les nouveautés) : « Source : <site> » quand toutes les infos du bloc viennent de la même page, sinon « Sources : » puis, pour chaque page, les infos qu'elle porte et son lien (« 27.1.1 : fmscout.com · 27.1.0 : footballmanager.sega.com ») ; chaque lien mène à la page où l'info a été lue. Un bloc dont aucune info n'a de source n'a pas de ligne ; une info sans source n'est citée dans aucune. La ligne source-verification (R5) nomme en plus chaque site consulté.
+      Chaque info lue en ligne dit sa source, en UNE ligne au pied de son bloc (L276, revue UX de L122, m2 : huit lignes « Source : footballmanager.com » identiques sous les nouveautés) : « Source : <site> » quand toutes les infos du bloc viennent de la même page, sinon « Sources : » puis, pour chaque page, les infos qu'elle porte et son lien (« 27.1.1 : fmscout.com · 27.1.0 : footballmanager.sega.com ») ; chaque lien mène à la page où l'info a été lue. Une info sans source n'est attribuée à aucune page et le dit (L278, revue de code de L276, m1 : « Source : footballmanager.com » laissait croire qu'une nouveauté sans page en venait) : la ligne passe à « Sources : », cite chaque page avec ses infos, puis « Nouveauté B : source non relevée » ; un bloc dont aucune info n'a de source affiche « Source non relevée », sans lien ; un bloc sans info n'a pas de ligne. Typographie française (L278, revue UX de L276, m2) : espace fine insécable (U+202F) devant « : » et la ponctuation haute, dans la ligne comme dans les textes du fichier ; « 27.1.0 : » reste sur la ligne de son lien. La ligne source-verification (R5) nomme en plus chaque site consulté.
       Chaque lien qui ouvre un nouvel onglet (target=_blank, rel noopener) le dit (L276, m4 ; WCAG 3.2.5, technique G201) : nom accessible « <site> (s'ouvre dans un nouvel onglet) », qui commence par le texte visible (WCAG 2.5.3), et icône de lien externe à côté du texte.
     message: "Source :"
     champs: [info-source, source-verification]
     statut: sourcee
     source: "décision de Sylvain du 01-12 (lot L122) : « chaque info avec sa source » ; L276 : constats m2 et m4 de la revue UX de L122 (une ligne Source par bloc, nouvel onglet annoncé)"
-    tests: ["R10 — chaque info renvoie à la page où elle a été lue", "R10 — une info sans source n'a pas de ligne Source", "R10 — un seul élément Source par bloc", "R10 — chaque lien target=_blank annonce le nouvel onglet"]
+    tests: ["R10 — chaque info renvoie à la page où elle a été lue", "R10 — une info sans source n'est attribuée à aucune page", "R10 — bloc dont aucune info n’a de source : « Source non relevée », sans lien", "R10 — un seul élément Source par bloc", "R10 — chaque lien target=_blank annonce le nouvel onglet"]
 
 actions:
   - { id: A1, declencheur: ~, appel: "GET /jeux-video-data/football-manager.json", regles: [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10] }

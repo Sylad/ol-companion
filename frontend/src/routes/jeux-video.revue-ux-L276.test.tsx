@@ -72,15 +72,19 @@ describe('R10 — une ligne Source par bloc (m2)', () => {
     const maj = within(screen.getByTestId('mises-a-jour')).getByTestId('info-source');
     expect(maj).toHaveTextContent('Sources : 27.1.1 : fmscout.com · 27.1.0 : footballmanager.sega.com');
     expect(within(maj).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([SRC_MAJ2, SRC_MAJ1]);
-    // Une info sans source (Nouveauté B) n'est citée nulle part ; A et C partagent une page.
+    // A et C partagent une page ; L278 (revue de code de L276, m1) : Nouveauté B, sans source, ne paraît plus
+    // sourcée par « Source : footballmanager.com », la ligne dit qu'elle n'a pas de source relevée.
     const nouv = within(screen.getByTestId('nouveautes-annoncees')).getByTestId('info-source');
-    expect(nouv).toHaveTextContent(/^Source : footballmanager\.com$/);
+    expect(nouv).toHaveTextContent(/^Sources : Nouveauté A, Nouveauté C : footballmanager\.com · Nouveauté B : source non relevée$/);
     expect(within(nouv).getByRole('link')).toHaveAttribute('href', SRC_NOUV);
   });
 
-  it('R10 — bloc dont aucune info n’a de source : pas de ligne', async () => {
+  // L278 (revue de code de L276, m1) : « une info sans source le dit » — le bloc n'est plus muet.
+  it('R10 — bloc dont aucune info n’a de source : « Source non relevée », sans lien', async () => {
     await renderAvec({ ...MELANGE, nouveautes: [{ titre: 'Sans', description: 'Rien.' }] });
-    expect(within(screen.getByTestId('nouveautes-annoncees')).queryByTestId('info-source')).toBeNull();
+    const ligne = within(screen.getByTestId('nouveautes-annoncees')).getByTestId('info-source');
+    expect(ligne).toHaveTextContent(/^Source non relevée$/);
+    expect(within(ligne).queryByRole('link')).toBeNull();
   });
 });
 

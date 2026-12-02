@@ -84,17 +84,34 @@ export function siteName(url: string): string {
 
 /**
  * L276 — sources d'un bloc regroupées par page, dans l'ordre d'apparition : chaque page avec les libellés des infos
- * qu'elle porte. Une info sans source n'est citée nulle part.
+ * qu'elle porte. L278 (revue de code de L276, m1) : une info sans source n'est rangée avec aucune page, elle est
+ * dans `sansSource` (son libellé, '' si elle n'en a pas) pour que la ligne Source le dise.
  */
-export function sourcesParPage(infos: { libelle?: string; url?: string }[]): { url: string; libelles: string[] }[] {
+export function sourcesDuBloc(infos: { libelle?: string; url?: string }[]): {
+  pages: { url: string; libelles: string[] }[];
+  sansSource: string[];
+} {
   const pages = new Map<string, string[]>();
+  const sansSource: string[] = [];
   for (const { libelle, url } of infos) {
-    if (!url) continue;
+    if (!url) {
+      sansSource.push(libelle ?? '');
+      continue;
+    }
     const libelles = pages.get(url) ?? [];
     if (libelle) libelles.push(libelle);
     pages.set(url, libelles);
   }
-  return [...pages].map(([url, libelles]) => ({ url, libelles }));
+  return { pages: [...pages].map(([url, libelles]) => ({ url, libelles })), sansSource };
+}
+
+/**
+ * L278 (revue UX de L276, m2) — typographie française : l'espace devant « : ; ! ? » et à l'intérieur des guillemets
+ * devient une espace fine insécable (U+202F), pour que la ponctuation ne passe jamais seule en début de ligne.
+ * Seule une espace déjà présente est remplacée : « 20:00 » ou une adresse restent intacts.
+ */
+export function espacesFines(texte: string): string {
+  return texte.replace(/[ \u00a0\u202f]+([:;!?»])/g, '\u202f$1').replace(/«[ \u00a0\u202f]+/g, '«\u202f');
 }
 
 export async function fetchJeuxVideo(signal?: AbortSignal): Promise<JeuxVideoData> {

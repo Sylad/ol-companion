@@ -4,13 +4,14 @@ import { ExternalLink } from 'lucide-react';
 import { FcNoobzEtatChargement } from '@/components/fcnoobz-etat-chargement';
 import { useJeuxVideo } from '@/hooks/use-jeux-video';
 import {
+  espacesFines,
   formatSortie,
   formatVerifie,
   jeuxVideoVide,
   misesAJourTriees,
   nouveautesSorties,
   siteName,
-  sourcesParPage,
+  sourcesDuBloc,
   type JeuxVideoData,
 } from '@/lib/jeux-video';
 
@@ -56,7 +57,7 @@ export function JeuxVideoPage() {
             Jeux vidéo
           </h1>
           <p data-testid="sous-titre-page" className="mt-2 max-w-[60ch] text-sm text-fg-muted">
-            Football Manager : la dernière édition, ses mises à jour et la suite de la série
+            {espacesFines('Football Manager : la dernière édition, ses mises à jour et la suite de la série')}
           </p>
         </header>
       </div>
@@ -92,12 +93,15 @@ function Contenu({ data }: { data: JeuxVideoData }) {
   const misesAJour = misesAJourTriees(data.misesAJour);
   return (
     <>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
-        <div className="grid gap-6">
+      {/* L278 (revue UX de L276, m1) : à 1280 px la colonne droite finissait 221 px avant la gauche. Proportions 6/5
+          (3/2 dès 1536 px) pour des colonnes de hauteurs voisines, et le dernier bloc de chaque colonne s'étire
+          jusqu'au bas commun : les deux colonnes finissent ensemble (tests-navigateur/jeux-video-L278.test.ts). */}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] 2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div data-testid="colonne" className="flex flex-col gap-6 [&>:last-child]:grow">
           {sortie && (
             <Panel testId="derniere-sortie" eyebrow={['surtitre-derniere-sortie', 'Sorti']} title={['titre-derniere-sortie', 'Dernière sortie']}>
               <p data-testid="derniere-sortie-nom" className="mb-2 font-semibold text-fg-bright">
-                {sortie.nom}
+                {espacesFines(sortie.nom)}
               </p>
               <p data-testid="derniere-sortie-date" className="text-dense text-fg-muted">
                 {sortie.date ? (
@@ -110,7 +114,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
               </p>
               {sortie.plateformes && (
                 <p data-testid="derniere-sortie-plateformes" className="mt-2.5 text-dense text-fg-muted">
-                  {sortie.plateformes}
+                  {espacesFines(sortie.plateformes)}
                 </p>
               )}
               <SourcesBloc infos={[{ url: sortie.source }]} />
@@ -133,7 +137,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
                         </span>
                       </div>
                       <div data-testid="mise-a-jour-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
-                        {m.description}
+                        {espacesFines(m.description)}
                       </div>
                     </li>
                   ))}
@@ -146,7 +150,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
             {prochaine ? (
               <>
               <p data-testid="sortie-nom" className="mb-2 font-semibold text-fg-bright">
-                {prochaine.nom}
+                {espacesFines(prochaine.nom)}
               </p>
               <p
                 data-testid="sortie-date"
@@ -156,7 +160,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
               </p>
               {prochaine.plateformes && (
                 <p data-testid="sortie-plateformes" className="mt-2.5 text-dense text-fg-muted">
-                  {prochaine.plateformes}
+                  {espacesFines(prochaine.plateformes)}
                 </p>
               )}
               <SourcesBloc infos={[{ url: prochaine.source }]} />
@@ -173,7 +177,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
               {data.editions.map((e) => (
                 <li key={e.nom} data-testid="edition-ligne" className="flex justify-between gap-3 border-t border-border py-2.5 text-sm first:border-t-0 first:pt-0">
                   <span data-testid="edition-nom" className="text-fg-bright">
-                    {e.nom}
+                    {espacesFines(e.nom)}
                   </span>
                   <span data-testid="edition-date" className="num whitespace-nowrap text-right text-fg-muted">
                     {formatSortie(e.date)}
@@ -184,7 +188,7 @@ function Contenu({ data }: { data: JeuxVideoData }) {
             )}
           </Panel>
         </div>
-        <div className="grid gap-6">
+        <div data-testid="colonne" className="flex flex-col gap-6 [&>:last-child]:grow">
           <Panel
             testId="nouveautes-annoncees"
             eyebrow={['surtitre-nouveautes', dansLeJeu ? 'Dans le jeu' : 'Annoncé']}
@@ -197,10 +201,10 @@ function Contenu({ data }: { data: JeuxVideoData }) {
               {data.nouveautes.map((n) => (
                 <li key={n.titre} data-testid="nouveaute-ligne" className="border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0">
                   <div data-testid="nouveaute-titre" className="text-sm font-semibold text-fg-bright">
-                    {n.titre}
+                    {espacesFines(n.titre)}
                   </div>
                   <div data-testid="nouveaute-description" className="mt-0.5 text-dense leading-snug text-fg-muted">
-                    {n.description}
+                    {espacesFines(n.description)}
                   </div>
                 </li>
               ))}
@@ -217,10 +221,14 @@ function Contenu({ data }: { data: JeuxVideoData }) {
           <>
             {' '}
             sur{' '}
-            {premiereAdresseParSite(data.sources).map((s, i) => (
+            {premiereAdresseParSite(data.sources).map((s, i, tous) => (
+              // L278 : la virgule reste collée à son lien (à 390 px, « , fmscout.com » commençait une ligne).
               <span key={s}>
-                {i > 0 && ', '}
-                <LienExterne url={s} />
+                {i > 0 && ' '}
+                <span className="whitespace-nowrap">
+                  <LienExterne url={s} />
+                  {i < tous.length - 1 && ','}
+                </span>
               </span>
             ))}
           </>
@@ -231,32 +239,72 @@ function Contenu({ data }: { data: JeuxVideoData }) {
   );
 }
 
+/** Espace fine insécable devant « : » (typographie française, L278) ; insécable après, vers le lien. */
+const DEUX_POINTS = '\u202f:\u00a0';
+
 /**
  * L276 (revue UX de L122, m2) — une seule ligne Source au pied d'un bloc : « Source : site » si toutes ses infos
  * viennent de la même page, sinon « Sources : 27.1.1 : site · 27.1.0 : site » (chaque page avec les infos qu'elle porte).
- * Rien si aucune info du bloc n'a de source.
+ * L278 (revue de code de L276, m1) : une info sans source le dit (« Nouveauté B : source non relevée », à la fin),
+ * et ne laisse jamais croire qu'elle vient de la page citée ; aucune info sourcée : « Source non relevée ».
+ * Rien si le bloc n'a aucune info. Chaque « libellé : site » reste sur une ligne (revue UX de L276, m2).
  */
 function SourcesBloc({ infos }: { infos: { libelle?: string; url?: string }[] }) {
-  const pages = sourcesParPage(infos);
-  if (pages.length === 0) return null;
+  const { pages, sansSource } = sourcesDuBloc(infos);
+  if (pages.length === 0 && sansSource.length === 0) return null;
+  let contenu: React.ReactNode;
+  if (pages.length === 0) {
+    contenu = 'Source non relevée';
+  } else if (pages.length === 1 && sansSource.length === 0) {
+    contenu = (
+      <span className="whitespace-nowrap">
+        Source{DEUX_POINTS}
+        <LienExterne url={pages[0].url} />
+      </span>
+    );
+  } else {
+    const sans = sansSource.filter(Boolean);
+    contenu = (
+      <>
+        Sources{'\u202f: '}
+        {pages.map((p, i) => (
+          <span key={p.url} data-testid="info-source-page">
+            {i > 0 && ' · '}
+            <LibellesEtLien libelles={p.libelles}>
+              <LienExterne url={p.url} />
+            </LibellesEtLien>
+          </span>
+        ))}
+        {sansSource.length > 0 && (
+          <span data-testid="info-source-sans">
+            {' · '}
+            {sans.length > 0 ? sans.join(', ') : 'autres infos'}
+            {'\u202f: source non relevée'}
+          </span>
+        )}
+      </>
+    );
+  }
   return (
     <p data-testid="info-source" className="mt-3 border-t border-border pt-2.5 text-petite text-fg-dim">
-      {pages.length === 1 ? (
-        <>
-          Source : <LienExterne url={pages[0].url} />
-        </>
-      ) : (
-        <>
-          Sources :{' '}
-          {pages.map((p, i) => (
-            <span key={p.url}>
-              {i > 0 && ' · '}
-              {p.libelles.join(', ')} : <LienExterne url={p.url} />
-            </span>
-          ))}
-        </>
-      )}
+      {contenu}
     </p>
+  );
+}
+
+/** « 27.1.1, 27.1.0 : lien » : seul le dernier libellé reste collé au deux-points et au lien (jamais seul à la ligne). */
+function LibellesEtLien({ libelles, children }: { libelles: string[]; children: React.ReactNode }) {
+  if (libelles.length === 0) return <span className="whitespace-nowrap">{children}</span>;
+  const tete = libelles.slice(0, -1);
+  return (
+    <>
+      {tete.length > 0 && `${tete.join(', ')}, `}
+      <span className="whitespace-nowrap">
+        {libelles[libelles.length - 1]}
+        {DEUX_POINTS}
+        {children}
+      </span>
+    </>
   );
 }
 
@@ -297,8 +345,9 @@ function SeriePanel() {
   return (
     <Panel testId="serie" eyebrow={['surtitre-serie', 'La série']} title={['titre-serie', 'Football Manager']}>
       <p data-testid="serie-presentation" className="text-sm leading-relaxed text-fg-muted">
-        Série de simulation de gestion de football : on dirige un club, de la composition d’équipe au mercato, saison après saison.
-        C’est le jeu dans lequel est né le FC Noobz.
+        {espacesFines(
+          'Série de simulation de gestion de football : on dirige un club, de la composition d’équipe au mercato, saison après saison. C’est le jeu dans lequel est né le FC Noobz.',
+        )}
       </p>
     </Panel>
   );

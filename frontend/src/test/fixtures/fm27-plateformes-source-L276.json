@@ -1,5 +1,5 @@
 {
-  "_note": "L276 (revue UX de L122, m3) — passages de la page citée en source de derniereSortie qui nomment les plateformes de FM27, relevés mot pour mot le 2026-12-02. `plateformes` = chaque plateforme ou boutique nommée dans ces passages, dans les mots de la page ; jeux-video.plateformes-L276.test.ts compare le fichier publié à cette liste.",
+  "_note": "L276 (revue UX de L122, m3) — passages de la page citée en source de derniereSortie qui nomment les plateformes de FM27, relevés mot pour mot le 2026-12-02. `plateformes` = chaque plateforme ou boutique nommée dans ces passages, dans les mots de la page ; src/routes/jeux-video.revue-ux-L276.test.tsx (test « R8 — plateformes égales à celles de la page citée ») compare le fichier publié à cette liste.",
   "url": "https://www.footballmanager.com/news/make-call-football-manager-27-live-across-platforms",
   "date": "10.11.26",
   "luLe": "2026-12-02",

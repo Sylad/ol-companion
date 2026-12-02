@@ -77,3 +77,17 @@
   (4 px d'écart) : retiré plutôt que d'écarter les rangées de la légende (même dessin pour la carte et la légende).
 - Mesures Chromium : `tests-navigateur/legende-halo-ol-L275.test.ts` (1440, 390, 320 : halo plein hors du libellé et des
   autres rubriques), `carte-contraste-L275.test.ts` (contrastes, légende = carte). README « Carte L1 » à jour.
+
+## Jeux vidéo (`/fcnoobz/jeux-video`) — suite de L276 (L278)
+- Ligne Source d'un bloc (`SourcesBloc`, `sourcesDuBloc` dans `lib/jeux-video.ts`) : « Source : site » seulement si TOUTES
+  les infos du bloc ont la même page ; une info sans source n'est rangée sous aucune page et le dit
+  (« Sources : A, C : site · B : source non relevée », segments `info-source-page` / `info-source-sans`) ; bloc sans
+  aucune source : « Source non relevée » ; bloc sans info : pas de ligne. Fiche R10 amendée.
+- Typographie : `espacesFines` (U+202F devant : ; ! ? » et après «) sur tous les textes du fichier et les phrases
+  statiques ; « dernier libellé : lien » et « lien, » dans un `whitespace-nowrap`.
+- Mise en page ≥ 1024 px : colonnes 6/5 (3/2 dès 1536), colonnes en `flex-col` dont le dernier bloc s'étire : les deux
+  colonnes finissent au même bas (vide ≤ 60 px dans le bloc étiré, mesuré 1024/1280/1440/1920) ; Chromium
+  `tests-navigateur/jeux-video-L278.test.ts` (aussi 320/390 : pas de débordement, aucun « : » ni « , » en début de ligne).
+- Acceptation L122 (scellée) : l'assertion inerte de R10 remplacée → empreinte à resceller par le lead.
+- Entrée Nouveautés écrite à la main, `nouveautes.json` compris : la compilation ramène les espaces fines du
+  texte alternatif (alt) à des espaces ordinaires, donc pas de U+202F ni de guillemets dans un alt.
