@@ -32,17 +32,11 @@ deliver:
 
 # Revue UX automatique des vagues (cadence orchestrate) : backend NestJS (3002) + frontend Vite (5174)
 # dans UN groupe de processus, tués ensemble par le programme.
-orchestrate:
+porte:
   # 02-11 : L120 (FC Noobz) lit des sauvegardes sur le disque Windows de Sylvain, étude basse priorité → jamais tirée par --continue (une question arrêterait la chaîne).
   continue: { exclude: [L120] }
   # Un test de la porte lit le plan (plan publié / page Plan) : verify --gate rejoue sous des commits de plan seuls (cadence L450, 30-10).
   gate: { readsPlan: true }
-  # Escalade (L221, cadence L337 / 1.12.0) : avant de rendre un lot encore non conforme après ses passes, la vague joue
-  # une correction et une revue neuve en Fable (règle du lead depuis le 17-10, oubliée deux fois à la main).
-  escalation: { model: fable }
-  # Précheck coupé le 28-10 (L227) : cadence perf du 22 au 28-10 = 1 « oui » sur 236 lots, 4,9 M tokens Sonnet
-  # pour ≈ 80 k évités ; des lots bien découpés n'ont plus rien à retrouver. Revenir à true si une vague refait un lot déjà fait.
-  precheck: false
   # Porte de tests de la vague (L220), lancée après chaque implement/fix : la CI « Contrôles frontend » a été rouge
   # 4 fois du 17 au 19-10 faute que la vague lance la suite. Commandes vérifiées vertes sur main le 25-10 :
   # backend jest 471 tests (45 suites), frontend vitest 1152 tests (140 fichiers). Exclus et dits : le e2e backend
@@ -53,10 +47,6 @@ orchestrate:
   test: (cd backend && npm test) && (cd frontend && npm test)
   # Build backend (nest build) puis frontend (tsc -b, vite build, contrôle de fuite du plan), verts le 25-10.
   build: (cd backend && npm run build) && (cd frontend && npm run build)
-  ux:
-    command: '(cd backend && npm run start:dev) & (cd frontend && npm run dev -- --port 5174 --strictPort) & wait'
-    url: http://localhost:5174
-    timeout: 300
   # Étape spec d'un lot à écran (screen:) : fiche + maquette sous docs/specs/<écran>/, revue de maquette,
   # puis tests d'acceptation rouges lancés par la commande dédiée ci-dessous (lanceur dans frontend/).
   spec: { dir: docs/specs }
