@@ -6,7 +6,7 @@
   ],
   "vert": true,
   "empreintes": {
-    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "eb3cdb1f3e2fcca041e3f15cfbc1e66d0015e90b"
+    "frontend/src/routes/jeux-video.acceptation-L122.test.tsx": "940a06a075a8bce1d0a8d04d75647cbb61e8d975"
   },
   "resceaux": [
     {
@@ -17,6 +17,15 @@
       "apres": "eb3cdb1f3e2fcca041e3f15cfbc1e66d0015e90b",
       "porteur": "L276",
       "ficheAmendee": "6f5aa70"
+    },
+    {
+      "test": "frontend/src/routes/jeux-video.acceptation-L122.test.tsx",
+      "raison": "revue de code de L276 (m2) : l'assertion de la ligne 129 ne pouvait pas échouer ; remplacée en L278 par des assertions qui tombent sur le code d'avant (mutation vérifiée par la revue de L278). Rescellé par le lead, pas par la session qui code.",
+      "date": "2026-12-02",
+      "avant": "eb3cdb1f3e2fcca041e3f15cfbc1e66d0015e90b",
+      "apres": "940a06a075a8bce1d0a8d04d75647cbb61e8d975",
+      "porteur": "L278",
+      "ficheAmendee": "adb1f0e"
     }
   ]
 }
