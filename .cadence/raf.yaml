@@ -3285,7 +3285,7 @@ lots:
     finished: 2026-12-02
   - id: L277
     title: Article ol-companion à rafraîchir
-    status: doing
+    status: done
     estimate: 0.5
     created: 2026-12-02
     repos: [ { path: ../claude-code-codex, cite: ol-companion } ]
@@ -3293,6 +3293,8 @@ lots:
       - { date: 2026-12-02, text: "Livraison 1740b7c : titres publics livrés « Jeux vidéo : page Football Manager mieux rangée, une seule source par bloc ». Article : ../claude-code-codex/frontend/src/pages/case-studies/ol-companion.astro. Sections à relire : (aucun titre trouvé : relire tout l'article). Réécrire ce que ces changements rendent faux ou incomplet, sans rien inventer ; les commits du dépôt ../claude-code-codex citent le lot et « ol-companion »." }
       - { date: 2026-12-02, text: "Livraison 9ede71f : titres publics livrés « Jeux vidéo : une info sans source le dit, colonnes alignées sur grand écran ». Article : ../claude-code-codex/frontend/src/pages/case-studies/ol-companion.astro. Sections à relire : (aucun titre trouvé : relire tout l'article). Réécrire ce que ces changements rendent faux ou incomplet, sans rien inventer ; les commits du dépôt ../claude-code-codex citent le lot et « ol-companion »." }
     started: 2026-12-03
+    review: { date: 2026-12-03, verdict: "conforme (2e passe ba23ed9 dans claude-code-codex) — le lead : le mineur de Codex est corrigé (l'étude ne dit plus que chaque bloc finit par une ligne Source ; Prochaine sortie, Éditions précédentes et La série nommés), assertion ajoutée au test l277 ; porte verte sur ba23ed9 ; verdict UX conforme (captures du run, texte seul changé en 2e passe)", commit: null, repos: { ../claude-code-codex: ba23ed9e596b899fd9bd0c27048aedbd85eabc95 } }
+    finished: 2026-12-03
   - id: L278
     title: "Page Jeux vidéo, suite de L276 (sous-tâche L276/t1 et revue UX) : ligne Source d'un bloc — une info sans source ne doit pas paraître sourcée par la seule page citée (jeux-video.tsx:239, lib/jeux-video.ts:89) ; assertion acceptation-L122.test.tsx:129 qui ne peut plus échouer ; fixture plateformes qui cite un test inexistant ; vide de 221 px sous « La série » (colonne droite, 1280 px) ; U+202F devant « : » (« Touch / : Apple Arcade », « 27.1.0 : » détaché du lien)"
     status: done
