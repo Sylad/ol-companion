@@ -91,3 +91,15 @@
 - Acceptation L122 (scellée) : l'assertion inerte de R10 remplacée → empreinte à resceller par le lead.
 - Entrée Nouveautés écrite à la main, `nouveautes.json` compris : la compilation ramène les espaces fines du
   texte alternatif (alt) à des espaces ordinaires, donc pas de U+202F ni de guillemets dans un alt.
+
+## Passe qualité de décembre (L279, D-31) — aucun écran touché
+- Mesure `cadence analyse` : eslint-backend 1774 → 1419, eslint-frontend 419 (inchangé), tsc 0 et 0 ; total 2193 → 1838.
+- Nettoyés (0 violation chacun) les 3 pires fichiers : `live-match.aggregator.spec.ts` (130), `player-stats.service.spec.ts`
+  (120), `cups.service.spec.ts` (104), chacun coupé en 2 ou 3 specs (`*.lineups`, `*.time-confirmed`, `*.details`,
+  `*.qualifications`) sur des montages typés dans `backend/test/` (`live-match-fixture.ts`, `player-stats-kit.ts`,
+  `cups-kit.ts`, `fetch-mock.ts`) : hors `tsconfig.build.json`, jamais dans `dist/`.
+- Workflow : prettier rallonge un fichier, et les clés `max-lines|total` / `max-lines-per-function|total` comptent les
+  lignes : un reformatage seul fait monter la mesure. Couper alors en fichiers sans aucune violation (un fichier neuf sans
+  clé passe), jamais de `--migrer` en session. Recharger un module après `jest.resetModules()` : `jest.requireActual<T>()`
+  (pas `require`, refusé par la règle ; pas `await import()`, que Jest sans modules VM refuse).
+- La ligne de base n'est pas encore abaissée : `cadence analyse --ecrire` est réservé au lead.
